@@ -5,6 +5,8 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+## 2026-12-02 · the trimmed-h logo, tokens where equal, the brand guard over all of docker/
+
 - The CHANWE logo with the trimmed h (brandbook D-0086, Ale 2026-11-25): the logo files are the brandbook's copies again (`brand:sync`).
 
 - Brand copies from chanwe-brandbook (2026-11-24): the theme reads brand tokens where the value is the same, and the account link takes the brand orange (it fell back to an off-brand one).
