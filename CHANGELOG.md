@@ -5,6 +5,8 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+- The pull-request gate on Forgejo (`.forgejo/workflows/gate.yml`, check «Gate / verify»): on every pull request into dev or main (and pushes to dev), inside the pinned release image, it replays the Dockerfile's steps (`.forgejo/scripts/replay-dockerfile.cjs`, since jobs get no Docker daemon) and runs the CHANWE layer's tests (`docker/*.test.cjs`, jsdom included). About a minute.
+
 ## 2026-12-02 · the trimmed-h logo, tokens where equal, the brand guard over all of docker/
 
 - The CHANWE logo with the trimmed h (brandbook D-0086, Ale 2026-11-25): the logo files are the brandbook's copies again (`brand:sync`).

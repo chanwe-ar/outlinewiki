@@ -1,0 +1,46 @@
+# The pull-request gate (S39-10): runs on every pull request into dev or main, to be the required check.
+# Forgejo runs only .forgejo/workflows when the folder exists; upstream's .github/workflows stay for upstream.
+#
+# What ships is not this repo's source: the Dockerfile starts FROM Outline's released image and patches it with
+# docker/*.cjs (CLAUDE.md). So the gate checks that, not upstream's lint/tsc/build of app/ and server/ (they never
+# reach production, and yarn install + tsc + vite build of Outline do not fit the shared 8 GB runner well).
+#   1. The job runs inside the release image itself and replays the Dockerfile on it (the runner gives jobs no
+#      Docker daemon, on purpose): every patch script is an exact match, so a patch Outline broke fails here.
+#   2. The CHANWE layer's tests (docker/*.test.cjs, jsdom for the export menu's DOM test) with the image's modules.
+name: Gate
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Must equal the Dockerfile's FROM; the replay fails with a clear message when they differ.
+  OUTLINE_IMAGE: outlinewiki/outline:1.12.0
+
+jobs:
+  verify:
+    runs-on: docker
+    timeout-minutes: 20
+    container:
+      # Keep in step with OUTLINE_IMAGE above (container images cannot read env).
+      image: outlinewiki/outline:1.12.0
+      options: --user root
+    steps:
+      # The release image has node but no git: actions/checkout needs it.
+      - name: git for the checkout
+        run: |
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates >/dev/null
+          git --version
+      - uses: actions/checkout@v4
+      - name: The Dockerfile replays on the release image (every patch matches)
+        run: node .forgejo/scripts/replay-dockerfile.cjs "$GITHUB_WORKSPACE" "$OUTLINE_IMAGE"
+      - name: The CHANWE layer's tests
+        run: |
+          npm install --silent --no-save --no-audit --no-fund --prefix /tmp/jsdom jsdom@26
+          NODE_PATH=/opt/outline/node_modules:/tmp/jsdom/node_modules node --test docker/*.test.cjs
