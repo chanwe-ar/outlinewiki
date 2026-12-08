@@ -16,6 +16,12 @@
  * another site (another CHANWE app, Identity). A reload or back/forward never
  * shows it, and neither does prefers-reduced-motion.
  *
+ * Right after the welcome (D-0150, Ale 2026-12-08: «after animation you enter
+ * in the app view directly») it shows no icon, name or line: the welcome
+ * leaves a one-minute cookie, cw-welcomed (welcome-standalone.ts), and the
+ * veil holds only the canvas the welcome ended on, letting go as soon as the
+ * app is ready, so the app view is the next thing seen.
+ *
  * Leaving: window.cwVeil.leave(href, { icon, label }), or any same-tab link
  * with data-cw-veil-icon (and optional data-cw-veil-label) does it on click.
  *
@@ -39,10 +45,16 @@
   var FADE_MS = 650;
   var LEAVE_MS = 450;
   var WAIT_CAP_MS = 4000;
+  // After the welcome the canvas has nothing to read: it lets go on the
+  // base duration (--cw-duration-base), with no minimum time on screen.
+  var CANVAS_FADE_MS = 240;
+  var WELCOMED = "cw-welcomed";
 
   var css =
     ".cw-veil{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:var(--cw-brand-paper,#F8FAFC);opacity:1;transition:opacity " + FADE_MS + "ms cubic-bezier(.22,1,.36,1);pointer-events:auto}" +
     ".cw-veil.is-leaving{transition-duration:380ms}" +
+    ".cw-veil--canvas{background:var(--cw-canvas,var(--cw-brand-canvas,#E9EEF4));transition-duration:" + CANVAS_FADE_MS + "ms}" +
+    "@media (prefers-color-scheme:dark){.cw-veil--canvas{background:var(--cw-canvas,var(--cw-brand-canvas,#232A35))}}" +
     ".cw-veil.is-entering{opacity:0}" +
     ".cw-veil.is-out{opacity:0;pointer-events:none}" +
     ".cw-veil__stack{display:grid;justify-items:center;gap:16px;animation:cw-veil-in 700ms cubic-bezier(.22,1,.36,1) both}" +
@@ -55,6 +67,7 @@
     "@keyframes cw-veil-run{to{transform:translateX(100%)}}";
 
   var veil = null;
+  var canvasOnly = false;
   var lifted = false;
   var shownAt = 0;
   var safety = 0;
@@ -96,6 +109,29 @@
     return element;
   }
 
+  // The welcome's last frame, held: the bare canvas, nothing on it.
+  function buildCanvas() {
+    injectStyle();
+    var element = document.createElement("div");
+    element.className = "cw-veil cw-veil--canvas";
+    element.setAttribute("aria-hidden", "true");
+    (document.body || document.documentElement).appendChild(element);
+    shownAt = performance.now();
+    return element;
+  }
+
+  // The welcome's mark (welcome-standalone.ts markWelcomed): read once, then
+  // cleared on this host and every parent domain it may have been set on.
+  function afterWelcome() {
+    var found = false;
+    try { found = ("; " + document.cookie).indexOf("; " + WELCOMED + "=1") !== -1; } catch (error) { return false; }
+    if (!found) return false;
+    var labels = location.hostname.split(".");
+    document.cookie = WELCOMED + "=; path=/; max-age=0";
+    for (var i = labels.length - 2; i >= 0; i--) document.cookie = WELCOMED + "=; path=/; max-age=0; domain=" + labels.slice(i).join(".");
+    return true;
+  }
+
   function remove(element) {
     if (element && element.parentNode) element.parentNode.removeChild(element);
   }
@@ -106,10 +142,10 @@
     clearTimeout(safety);
     var element = veil;
     var now = performance.now();
-    var wait = Math.max(0, MIN_VISIBLE_MS - now, HOLD_MS - (now - shownAt));
+    var wait = canvasOnly ? 0 : Math.max(0, MIN_VISIBLE_MS - now, HOLD_MS - (now - shownAt));
     setTimeout(function () {
       element.classList.add("is-out");
-      setTimeout(function () { remove(element); if (veil === element) veil = null; }, FADE_MS + 40);
+      setTimeout(function () { remove(element); if (veil === element) veil = null; }, (canvasOnly ? CANVAS_FADE_MS : FADE_MS) + 40);
     }, wait);
   }
 
@@ -146,6 +182,7 @@
     options = options || {};
     remove(veil);
     lifted = false;
+    canvasOnly = false;
     veil = build(options.icon, options.label);
     veil.classList.add("is-leaving", "is-entering");
     // Two frames so the browser paints the transparent veil before it fades in.
@@ -166,8 +203,10 @@
     leave(link.href, { icon: link.getAttribute("data-cw-veil-icon"), label: link.getAttribute("data-cw-veil-label") || "" });
   }
 
-  if (shouldShowOnArrival()) {
-    veil = build(config.icon, config.label);
+  var welcomed = afterWelcome();
+  if (welcomed ? !reduced : shouldShowOnArrival()) {
+    if (welcomed) { firstInThisTab(); canvasOnly = true; }
+    veil = welcomed ? buildCanvas() : build(config.icon, config.label);
     safety = setTimeout(lift, config.wait !== undefined ? WAIT_CAP_MS : WAIT_CAP_MS * 2);
     if (config.wait === undefined) {
       if (document.readyState === "complete") lift();
