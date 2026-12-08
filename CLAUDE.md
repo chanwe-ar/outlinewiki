@@ -27,4 +27,4 @@ CHANWE's fork of [outline/outline](https://github.com/outline/outline), running 
 
 ## Pointers
 - `docs/en/start_here.md`, `docs/en/guide.md`, `docs/ARCHITECTURE.md` (upstream).
-- `ELEPHANT.md` for team memory; `graphify-out/GRAPH_REPORT.md` for the code graph (large: query it, do not read it whole).
+- `ELEPHANT.md` for team memory.
