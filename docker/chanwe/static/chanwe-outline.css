@@ -159,7 +159,7 @@ html[data-cw-theme="light"] #sidebar [role="treeitem"] > * {
 html[data-cw-theme="light"] #sidebar h3,
 html[data-cw-theme="light"] #sidebar [role="heading"] {
   color: var(--cw-rail-label) !important;
-  font: 500 10px/1 var(--cw-brand-font-mono) !important;
+  font: 500 var(--cw-text-xs, 11px)/1 var(--cw-brand-font-mono) !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
