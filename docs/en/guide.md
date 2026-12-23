@@ -55,7 +55,7 @@ and scope can also be set with `OIDC_ACCESS_TOKEN_AUDIENCE` and `OIDC_REQUIRED_S
 1. In `Dockerfile`, bump `FROM outlinewiki/outline:<version>`.
 2. Bump the version gate (`version !== "…"`) in `docker/configure-outline-release.cjs` and `docker/brand-outline.cjs`.
 3. `docker build -t chanwe/outline:local .`. When a patch fails, read the new release's compiled file (inside the image,
-   `build/plugins/oidc/server/auth/oidcRouter.js`, `build/server/routes/auth/index.js`, `build/server/utils/authentication.js`,
+   `build/plugins/oidc/server/auth/oidcRouter.js`, `build/server/routes/auth/index.js`, `build/server/models/Team.js`,
    `build/app/assets/*.js`) and adapt the match. Never loosen a match to "anywhere".
 4. Run the tests and the local run; read Outline's release notes for migrations (they run at start and are not undone
    by a rollback).

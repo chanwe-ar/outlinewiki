@@ -5,6 +5,18 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+## 2026-12-23 · Outline 1.14.1, brand copies at kit 0.14.0, the Forgejo gate
+
+- **Outline 1.12.0 → 1.14.1** (2026-12-23, Ale: «upgrade everything … latest stable safe path»). The version gates,
+  the CI image and the docs follow. 1.14 takes a session's expiry from `Team.getSessionExpiresAt` (a team session-length
+  setting that is a paid entitlement, left alone): the 7-day cap moved there from `server/utils/authentication.js`, still
+  an exact match. Every other patch matched unchanged. Checked: the build, the 46 tests in the image, a local run on a
+  fresh database (all migrations, theme, robots). 1.14 removes `users.promote` and `users.demote`; nothing of ours
+  calls them.
+
+- graphify retired (Ale, 2026-12-08): the `CLAUDE.md` pointer to the code graph removed.
+- The pull-request gate on Forgejo (`.forgejo/workflows/gate.yml`, check «Gate / verify»): on every pull request into dev or main (and pushes to dev), inside the pinned release image, it replays the Dockerfile's steps (`.forgejo/scripts/replay-dockerfile.cjs`, since jobs get no Docker daemon) and runs the CHANWE layer's tests (`docker/*.test.cjs`, jsdom included). About a minute.
+
 ## 2026-12-02 · the trimmed-h logo, tokens where equal, the brand guard over all of docker/
 
 - The CHANWE logo with the trimmed h (brandbook D-0086, Ale 2026-11-25): the logo files are the brandbook's copies again (`brand:sync`).

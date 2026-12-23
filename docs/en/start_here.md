@@ -8,7 +8,7 @@
 Wiki at **https://wiki.chanwe.ar**.
 
 The production image does **not** build Outline from the source in this repo. `Dockerfile` starts from the released
-image `outlinewiki/outline:1.12.0` and patches it at build time. CHANWE's layer is only:
+image `outlinewiki/outline:1.14.1` and patches it at build time. CHANWE's layer is only:
 
 | Path | What it does |
 |---|---|

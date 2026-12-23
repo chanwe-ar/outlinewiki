@@ -4,8 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
-if (version !== "1.12.0") {
-  throw new Error(`Expected Outline 1.12.0, received ${version}`);
+if (version !== "1.14.1") {
+  throw new Error(`Expected Outline 1.14.1, received ${version}`);
 }
 
 // Assert exact matches so an upstream change cannot silently bypass the adapter.
@@ -24,7 +24,7 @@ const replacements = [
 ];
 for (const [before, after] of replacements) {
   if (source.split(before).length !== 2) {
-    throw new Error(`Unexpected Outline 1.12.0 OIDC implementation: ${before}`);
+    throw new Error(`Unexpected Outline 1.14.1 OIDC implementation: ${before}`);
   }
   source = source.replace(before, after);
 }
@@ -39,7 +39,7 @@ const authRouter = path.resolve("build/server/routes/auth/index.js");
 const signoutAnchor = 'router.get("/redirect", ';
 let authSource = fs.readFileSync(authRouter, "utf8");
 if (authSource.split(signoutAnchor).length !== 2) {
-  throw new Error(`Unexpected Outline 1.12.0 auth router: ${signoutAnchor}`);
+  throw new Error(`Unexpected Outline 1.14.1 auth router: ${signoutAnchor}`);
 }
 authSource = authSource.replace(
   signoutAnchor,
@@ -67,21 +67,23 @@ ${signoutAnchor}`
 );
 // The subject route reads Outline's models through the router's own import.
 if (!authSource.includes('const _models = require("../../models");')) {
-  throw new Error("Unexpected Outline 1.12.0 auth router: no _models import");
+  throw new Error("Unexpected Outline 1.14.1 auth router: no _models import");
 }
 fs.writeFileSync(authRouter, authSource);
 
 // Sessions last at most 7 days, like every CHANWE app (Outline's default is 3
-// months). The same date sets the cookie and the session token's expiry.
-const authentication = path.resolve("build/server/utils/authentication.js");
-let authenticationSource = fs.readFileSync(authentication, "utf8");
-const sessionLength = /\(0,\s*[\w$]+\.addMonths\)\(new Date\(\),\s*3\)/g;
-const sessionLengthMatches = authenticationSource.match(sessionLength) || [];
+// months). Since 1.14 the session token and its cookie take their expiry from
+// Team.getSessionExpiresAt; only its default return changes. The team setting
+// that would do this is a paid entitlement and is left alone (ELEPHANT.md).
+const teamModel = path.resolve("build/server/models/Team.js");
+let teamSource = fs.readFileSync(teamModel, "utf8");
+const sessionLength = /return \(0,\s*[\w$]+\.addMonths\)\(issuedAt,\s*3\);/g;
+const sessionLengthMatches = teamSource.match(sessionLength) || [];
 if (sessionLengthMatches.length !== 1) {
-  throw new Error(`Unexpected Outline 1.12.0 session length: ${sessionLengthMatches.length} matches`);
+  throw new Error(`Unexpected Outline 1.14.1 session length: ${sessionLengthMatches.length} matches`);
 }
-authenticationSource = authenticationSource.replace(
+teamSource = teamSource.replace(
   sessionLength,
-  "new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)"
+  "return new Date(issuedAt.getTime() + 7 * 24 * 60 * 60 * 1000);"
 );
-fs.writeFileSync(authentication, authenticationSource);
+fs.writeFileSync(teamModel, teamSource);

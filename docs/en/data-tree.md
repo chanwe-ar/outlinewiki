@@ -12,7 +12,7 @@ columns**: its layer decides who may get an account (Identity's tokens), how lon
 ```mermaid
 flowchart LR
   subgraph VM["home server, VM apps"]
-    OUT["container outline<br/>(outlinewiki/outline:1.12.0 + CHANWE patches)"]
+    OUT["container outline<br/>(outlinewiki/outline:1.14.1 + CHANWE patches)"]
     PG[("PostgreSQL 18, container postgres<br/>database outline, role outline")]
     RD[("Redis (stack cache), db 1<br/>queues, collaboration, rate limits")]
     FS[["/srv/data/outline<br/>uploads and attachments (FILE_STORAGE=local)"]]

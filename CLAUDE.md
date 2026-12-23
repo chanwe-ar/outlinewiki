@@ -5,7 +5,7 @@
 ## What this is
 CHANWE's fork of [outline/outline](https://github.com/outline/outline), running the team Wiki at `wiki.chanwe.ar`
 (sign-in through CHANWE Identity, scope `wiki:access`). **Production does not build the source in this repo**: the
-`Dockerfile` starts from the released image `outlinewiki/outline:1.12.0` and patches it at build time. So `app/`,
+`Dockerfile` starts from the released image `outlinewiki/outline:1.14.1` and patches it at build time. So `app/`,
 `server/`, `shared/` and `plugins/` are upstream and changes there never reach production. Runs on the home server
 (`stacks/outline`, port 3000, health `/_health`).
 
@@ -27,4 +27,4 @@ CHANWE's fork of [outline/outline](https://github.com/outline/outline), running 
 
 ## Pointers
 - `docs/en/start_here.md`, `docs/en/guide.md`, `docs/ARCHITECTURE.md` (upstream).
-- `ELEPHANT.md` for team memory; `graphify-out/GRAPH_REPORT.md` for the code graph (large: query it, do not read it whole).
+- `ELEPHANT.md` for team memory.
