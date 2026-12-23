@@ -5,6 +5,8 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+## 2026-12-23 · Outline 1.14.1, brand copies at kit 0.14.0, the Forgejo gate
+
 - **Outline 1.12.0 → 1.14.1** (2026-12-23, Ale: «upgrade everything … latest stable safe path»). The version gates,
   the CI image and the docs follow. 1.14 takes a session's expiry from `Team.getSessionExpiresAt` (a team session-length
   setting that is a paid entitlement, left alone): the 7-day cap moved there from `server/utils/authentication.js`, still
