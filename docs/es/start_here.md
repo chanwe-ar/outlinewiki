@@ -8,7 +8,7 @@
 equipo en **https://wiki.chanwe.ar**.
 
 La imagen de producción **no** compila Outline desde el código de este repo. El `Dockerfile` parte de la imagen
-publicada `outlinewiki/outline:1.12.0` y la parchea al construirla. La capa de CHANWE es solo esto:
+publicada `outlinewiki/outline:1.14.1` y la parchea al construirla. La capa de CHANWE es solo esto:
 
 | Ruta | Qué hace |
 |---|---|

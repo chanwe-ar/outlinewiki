@@ -13,7 +13,7 @@ páginas.
 ```mermaid
 flowchart LR
   subgraph VM["servidor de casa, VM apps"]
-    OUT["contenedor outline<br/>(outlinewiki/outline:1.12.0 + parches CHANWE)"]
+    OUT["contenedor outline<br/>(outlinewiki/outline:1.14.1 + parches CHANWE)"]
     PG[("PostgreSQL 18, contenedor postgres<br/>base outline, rol outline")]
     RD[("Redis (stack cache), base 1<br/>colas, colaboración, rate limits")]
     FS[["/srv/data/outline<br/>archivos y adjuntos (FILE_STORAGE=local)"]]

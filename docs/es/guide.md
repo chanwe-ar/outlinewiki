@@ -56,7 +56,7 @@ también se pueden fijar con `OIDC_ACCESS_TOKEN_AUDIENCE` y `OIDC_REQUIRED_SCOPE
 2. Subí el control de versión (`version !== "…"`) en `docker/configure-outline-release.cjs` y `docker/brand-outline.cjs`.
 3. `docker build -t chanwe/outline:local .`. Si falla un parche, leé el archivo compilado de la versión nueva (dentro de
    la imagen: `build/plugins/oidc/server/auth/oidcRouter.js`, `build/server/routes/auth/index.js`,
-   `build/server/utils/authentication.js`, `build/app/assets/*.js`) y adaptá la coincidencia. Nunca la aflojes a
+   `build/server/models/Team.js`, `build/app/assets/*.js`) y adaptá la coincidencia. Nunca la aflojes a
    "en cualquier parte".
 4. Corré los tests y la versión local; leé las notas de la versión de Outline por migraciones (corren al arrancar y un
    rollback no las deshace).
