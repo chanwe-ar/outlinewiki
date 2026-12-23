@@ -30,7 +30,7 @@ const replacements = [
 ];
 for (const [before, after] of replacements) {
   if (source.split(before).length !== 2) {
-    throw new Error(`Unexpected Outline 1.12.0 robots route: ${JSON.stringify(before)}`);
+    throw new Error(`Unexpected Outline 1.14.1 robots route: ${JSON.stringify(before)}`);
   }
   source = source.replace(before, after);
 }

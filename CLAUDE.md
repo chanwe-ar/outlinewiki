@@ -5,7 +5,7 @@
 ## What this is
 CHANWE's fork of [outline/outline](https://github.com/outline/outline), running the team Wiki at `wiki.chanwe.ar`
 (sign-in through CHANWE Identity, scope `wiki:access`). **Production does not build the source in this repo**: the
-`Dockerfile` starts from the released image `outlinewiki/outline:1.12.0` and patches it at build time. So `app/`,
+`Dockerfile` starts from the released image `outlinewiki/outline:1.14.1` and patches it at build time. So `app/`,
 `server/`, `shared/` and `plugins/` are upstream and changes there never reach production. Runs on the home server
 (`stacks/outline`, port 3000, health `/_health`).
 

@@ -1,5 +1,5 @@
 # Use the released application, rather than outline-base:latest's stale build.
-FROM outlinewiki/outline:1.12.0
+FROM outlinewiki/outline:1.14.1
 
 USER root
 WORKDIR /opt/outline
