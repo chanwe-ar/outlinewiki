@@ -5,6 +5,8 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+- Brand copies from chanwe-brandbook: G2 corners (its D-0349, Ale 2026-12-27). Surfaces draw a superellipse at radius x1.25, pill ends a squircle, circles stay round; a browser without `corner-shape` keeps today's corners.
+
 ## 2026-12-23 · Outline 1.14.1, brand copies at kit 0.14.0, the Forgejo gate
 
 - **Outline 1.12.0 → 1.14.1** (2026-12-23, Ale: «upgrade everything … latest stable safe path»). The version gates,
