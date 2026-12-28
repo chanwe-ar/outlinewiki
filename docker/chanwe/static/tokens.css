@@ -177,15 +177,18 @@
   --cw-brand-radius-hair: 2px;
   --cw-brand-radius-card: 4px;
   --cw-brand-radius-control: 4px;
-  --cw-brand-radius-window: 8px;
-  --cw-brand-radius-pane: 12px;
-  --cw-brand-radius-row: 8px;
+  --cw-brand-radius-window: calc(8px * var(--cw-brand-corner-scale));
+  --cw-brand-radius-pane: calc(12px * var(--cw-brand-corner-scale));
+  --cw-brand-radius-row: calc(8px * var(--cw-brand-corner-scale));
   --cw-brand-radius-pill: 999px;
-  --cw-brand-radius-surface: 16px;
-  --cw-brand-radius-band: 24px;
+  --cw-brand-radius-surface: calc(16px * var(--cw-brand-corner-scale));
+  --cw-brand-radius-band: calc(24px * var(--cw-brand-corner-scale));
   --cw-brand-radius-print-band: 16px;
   --cw-brand-radius-print-pane: 12px;
   --cw-brand-radius-print-dense: 8px;
+  --cw-brand-corner-surface: round;
+  --cw-brand-corner-pill: round;
+  --cw-brand-corner-scale: 1;
   --cw-brand-ease-out: cubic-bezier(.22, 1, .36, 1);
   --cw-brand-ease-standard: cubic-bezier(.4, 0, .2, 1);
   --cw-brand-ease-emphasis: cubic-bezier(.16, 1, .3, 1);
@@ -260,12 +263,12 @@
   --cw-brand-plot-bar-radius: 3px;
   --cw-brand-callout-dot: 7px;
   --cw-brand-callout-label-tracking: 0.14em;
-  --cw-brand-callout-radius: 12px;
+  --cw-brand-callout-radius: calc(12px * var(--cw-brand-corner-scale));
   --cw-brand-callout-special-surface: #111319;
   --cw-brand-callout-special-fg: #FFFFFF;
   --cw-brand-callout-special-label: #C6CDD6;
   --cw-brand-callout-special-rule: #434D5D;
-  --cw-brand-callout-special-radius: 24px;
+  --cw-brand-callout-special-radius: calc(24px * var(--cw-brand-corner-scale));
   --cw-brand-eyebrow-dot: 7px;
   --cw-brand-eyebrow-tracking: 0.14em;
   --cw-brand-code-surface: #232A35;
@@ -273,7 +276,7 @@
   --cw-brand-code-label: #8A94A6;
   --cw-brand-code-output: #8A94A6;
   --cw-brand-code-prompt: #FD3810;
-  --cw-brand-code-radius: 12px;
+  --cw-brand-code-radius: calc(12px * var(--cw-brand-corner-scale));
   --cw-brand-syntax-keyword: #FD3810;
   --cw-brand-syntax-string: #34C759;
   --cw-brand-syntax-number: #AF52DE;
@@ -291,6 +294,14 @@
   --cw-brand-dots-fade-reach: 70%;
   --cw-brand-dots-fade-soft: 100%;
   color-scheme: light;
+}
+/* D-0349: G2 corners where the browser draws them; elsewhere the three values above keep today's arcs. */
+@supports (corner-shape: superellipse(2)) {
+  :root {
+    --cw-brand-corner-surface: superellipse(2.5);
+    --cw-brand-corner-pill: superellipse(2);
+    --cw-brand-corner-scale: 1.25;
+  }
 }
 /* The dark theme (0.42.0): chosen by the page (data-theme) or by the system unless the page says light. */
 :root[data-theme="dark"] {
