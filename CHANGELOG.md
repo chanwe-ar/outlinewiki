@@ -5,6 +5,8 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+- **Wiki's app icon with G2 corners** (chanwe-brandbook D-0361, Ale 2026-12-30): a softer symbol on the new tile, copied by its `brand:sync`.
+
 ## 2026-12-30 · Straight to CHANWE Identity
 
 - **Straight to CHANWE Identity** (Ale, 2026-12-30): the sign-in page offered Slack, Identity and passkeys, so it stopped
