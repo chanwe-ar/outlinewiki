@@ -5,6 +5,8 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+## 2026-12-30 (2) · The new app icon
+
 - **Wiki's app icon with G2 corners** (chanwe-brandbook D-0361, Ale 2026-12-30): a softer symbol on the new tile, copied by its `brand:sync`.
 
 ## 2026-12-30 · Straight to CHANWE Identity
