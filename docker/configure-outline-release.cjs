@@ -87,3 +87,19 @@ teamSource = teamSource.replace(
   "return new Date(issuedAt.getTime() + 7 * 24 * 60 * 60 * 1000);"
 );
 fs.writeFileSync(teamModel, teamSource);
+
+// One sign-in (Ale, 2026-12-30): the Wiki offers CHANWE Identity alone, so its sign-in page never stops at a choice:
+// with a single OIDC provider Outline goes straight to it. Slack and passkeys had put a page in between. Only the list
+// changes: Slack's integration (posts, search, linked accounts) stays.
+const authHelper = path.resolve("build/server/models/helpers/AuthenticationHelper.js");
+const providersAnchor = "static async providersForTeam(team) {";
+let helperSource = fs.readFileSync(authHelper, "utf8");
+if (helperSource.split(providersAnchor).length !== 2) {
+  throw new Error(`Unexpected Outline 1.14.1 sign-in providers: ${providersAnchor}`);
+}
+helperSource = helperSource.replace(
+  providersAnchor,
+  `${providersAnchor}
+        return AuthenticationHelper.providers.filter((hook)=>hook.value.id === "oidc");`
+);
+fs.writeFileSync(authHelper, helperSource);
