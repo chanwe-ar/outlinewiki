@@ -13,7 +13,7 @@ image `outlinewiki/outline:1.14.1` and patches it at build time. CHANWE's layer 
 | Path | What it does |
 |---|---|
 | `Dockerfile` | Pins the Outline release, copies CHANWE's files and runs the two patch scripts. |
-| `docker/configure-outline-release.cjs` | Server patches: PKCE `S256` on the OIDC router, verified ID token instead of a userinfo call, `GET /auth/chanwe.signout`, `GET /auth/chanwe.subject` (the signed-in person's Identity subject, for Umami), 7-day sessions. |
+| `docker/configure-outline-release.cjs` | Server patches: PKCE `S256` on the OIDC router, verified ID token instead of a userinfo call, `GET /auth/chanwe.signout`, `GET /auth/chanwe.subject` (the signed-in person's Identity subject, for Umami), 7-day sessions, CHANWE Identity as the only sign-in offered (so the page goes straight to it). |
 | `docker/chanwe-subject.cjs` (+ test), `docker/chanwe/static/chanwe-umami.js` (+ `docker/chanwe-umami.test.cjs`) | Chanwines: the page names its Umami session with the Identity subject (`user_authentications.providerId` of the `oidc` provider), once per page load and never inside the desktop app. |
 | `docker/chanwe/static/chanwe-export.js` (+ `docker/chanwe-export.test.cjs`) | Export: adds «PDF (memo CHANWE)» to a page's «Exportar» submenu and «Markdown (un archivo)» / «PDF (memo CHANWE)» after «Exportar…» on a collection. It only links to `/chanwe/export/…`, which Caddy sends to Publish's renderer (`chanwe-publish/render`), reading the Wiki with the exporting person's session. No format files here (this repo is public). |
 | `docker/oidc-identity-profile.cjs` (+ `.test.cjs`) | Verifies Identity's ID token and the access token's `wiki:access` grant. |

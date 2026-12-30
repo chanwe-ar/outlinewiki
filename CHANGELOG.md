@@ -5,6 +5,12 @@ Outline's own changes are in its releases: https://github.com/outline/outline/re
 
 ## Unreleased
 
+## 2026-12-30 · Straight to CHANWE Identity
+
+- **Straight to CHANWE Identity** (Ale, 2026-12-30): the sign-in page offered Slack, Identity and passkeys, so it stopped
+  at a choice. It offers Identity alone (`docker/configure-outline-release.cjs`), and Outline then goes there by itself.
+  Slack's integration is unchanged.
+
 ## 2026-12-28 · G2 corners
 
 - Brand copies from chanwe-brandbook: G2 corners (its D-0349, Ale 2026-12-27). Surfaces draw a superellipse at radius x1.25, pill ends a squircle, circles stay round; a browser without `corner-shape` keeps today's corners.
