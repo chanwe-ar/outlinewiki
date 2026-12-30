@@ -11,7 +11,7 @@ CHANWE's fork of [outline/outline](https://github.com/outline/outline), running 
 
 ## Chanwe layer (the only thing that ships)
 - `Dockerfile`: pins the Outline release, copies the layer, runs the patch scripts.
-- `docker/configure-outline-release.cjs`: server patches (PKCE S256, verified ID token, `/auth/chanwe.signout`, 7-day sessions). `docker/oidc-identity-profile.cjs` (+ test) verifies the tokens.
+- `docker/configure-outline-release.cjs`: server patches (PKCE S256, verified ID token, `/auth/chanwe.signout`, 7-day sessions, CHANWE Identity as the only sign-in offered). `docker/oidc-identity-profile.cjs` (+ test) verifies the tokens.
 - `docker/brand-outline.cjs`: frontend patches (brand colours, fonts, favicon, manifest). `docker/chanwe/`: brand files, copies from `chanwe-brandbook` (do not edit by hand).
 - `docker/precompress-assets.cjs`, `docker/slow-buffer-shim.cjs`; `docker/enable-oidc-pkce.cjs` and `oidc-pkce-store.cjs` are legacy and unused.
 - Each patch is an exact match and fails the build if Outline changed: bumping the pinned release means re-checking every patch.
